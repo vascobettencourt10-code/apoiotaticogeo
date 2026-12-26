@@ -4,15 +4,11 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Award,
-  Bot,
   Check,
+  ChevronRight,
   Copy,
-  FileText,
   Instagram,
   MessageCircle,
-  ShieldCheck,
-  Sliders,
   UserPlus,
 } from "lucide-react";
 import { buildGeoVCard, buildGeoWhatsAppUrl, GEO_BRAND } from "@/lib/brand";
@@ -20,26 +16,22 @@ import { LeadModal } from "./LeadModal";
 
 const BIO_GALLERY = [
   {
-    title: "Equipe Padronizada",
-    tag: "9 Finais de Semana",
+    title: "Formação Tática",
     image: "/images/real/post04-equipe-9semanas.jpg",
     pos: "object-[50%_24%]",
   },
   {
     title: "Social Executivo",
-    tag: "Villaggio Eventos",
     image: "/images/real/post10-villaggio.jpg",
     pos: "object-[50%_15%]",
   },
   {
-    title: "Brigada de Eventos",
-    tag: "Prontidão Total",
+    title: "Brigada",
     image: "/images/real/post06-brigada.jpg",
     pos: "object-[50%_18%]",
   },
   {
-    title: "Honraria Oficial",
-    tag: "Câmara Municipal",
+    title: "Honraria Câmara",
     image: "/images/real/post02-camara-reconhecimento.jpg",
     pos: "object-[50%_24%]",
   },
@@ -69,136 +61,116 @@ export function BioHubClient() {
   }
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center bg-[#050507] bg-tactical-grid px-4 py-10 text-[#f5f5f7] sm:px-6">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[480px] bg-[radial-gradient(ellipse_at_top,rgba(247,198,30,0.16),transparent_65%)]"
-      />
-
-      <div className="w-full max-w-md space-y-4">
-        {/* Identity Header Card */}
-        <section className="apple-glass-gold rounded-[30px] p-6 text-center sm:p-7">
-          <div className="relative mx-auto h-22 w-22">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-2 rounded-full bg-[#f7c61e]/25 blur-xl"
-            />
-            <img
-              src="/images/geo-shield.png"
-              alt="Brasão Oficial Apoio Tático GEO"
-              className="relative h-full w-full object-contain drop-shadow-[0_10px_24px_rgba(247,198,30,0.4)]"
-            />
-          </div>
-
-          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            Atendimento Comercial Ativo · Eventos
-          </div>
-
-          <h1 className="font-crest mt-3 text-2xl font-bold tracking-[0.12em] text-white">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-black px-4 py-10 text-[#f5f5f7]">
+      <div className="w-full max-w-[400px] space-y-5">
+        {/* Clean Identity Header */}
+        <header className="flex flex-col items-center text-center">
+          <img
+            src="/images/geo-shield.png"
+            alt="Brasão Apoio Tático GEO"
+            className="h-18 w-18 object-contain"
+          />
+          <h1 className="font-crest mt-4 text-xl font-semibold tracking-[0.14em] text-white">
             GEO SEGURANÇA
           </h1>
-          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#f7c61e]">
-            Apoio Tático · {GEO_BRAND.motto}
+          <p className="mt-1 text-xs text-[#a1a1aa]">
+            Apoio Tático · Segurança &amp; Brigada de Eventos
           </p>
-          <p className="mt-2.5 text-xs leading-relaxed text-[#b4b4c4]">
-            Empresa Registrada · {GEO_BRAND.meaning} &amp; Brigada de Eventos na Grande Vitória e Espírito Santo.
+          <p className="font-mono-spec mt-1.5 text-[10px] uppercase tracking-[0.16em] text-[#71717a]">
+            {GEO_BRAND.instagramHandle} · {GEO_BRAND.motto}
           </p>
-          <p className="font-mono-spec mt-2 text-[10px] uppercase tracking-[0.16em] text-[#7c7c8c]">
-            {GEO_BRAND.instagramHandle} · {GEO_BRAND.cnpjMasked.split("·")[0].trim()}
-          </p>
-        </section>
+        </header>
 
-        {/* Primary Gold WhatsApp CTA */}
+        {/* Single Unmistakable Primary Action */}
         <a
           href={buildGeoWhatsAppUrl(
             `Olá ${GEO_BRAND.name}! Vim pelo link da bio (${GEO_BRAND.instagramHandle}) e gostaria de um orçamento de segurança para evento.`
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-geo-gold flex min-h-[58px] w-full items-center justify-between rounded-2xl px-5"
+          className="btn-primary flex h-14 w-full items-center justify-between rounded-xl px-5"
         >
           <span className="flex items-center gap-3 text-left">
-            <MessageCircle className="h-5 w-5 shrink-0" />
+            <MessageCircle className="h-4 w-4 shrink-0" />
             <span>
-              <span className="block text-sm font-bold leading-tight">
-                Orçamento Rápido no WhatsApp
+              <span className="block text-sm font-semibold leading-tight">
+                Orçamento no WhatsApp
               </span>
-              <span className="font-mono-spec block text-[11px] font-medium opacity-80">
-                {GEO_BRAND.whatsappDisplay} · Comando Operacional
+              <span className="font-mono-spec block text-[11px] opacity-80">
+                {GEO_BRAND.whatsappDisplay}
               </span>
             </span>
           </span>
-          <ArrowUpRight className="h-5 w-5 shrink-0" />
+          <ArrowUpRight className="h-4 w-4 shrink-0" />
         </a>
 
-        {/* 2x2 Apple Glass Interactive Action Bento */}
-        <div className="grid grid-cols-2 gap-2.5">
+        {/* Apple-style Precision Grouped List */}
+        <div className="surface-panel divide-y divide-white/[0.08] overflow-hidden rounded-2xl">
           <Link
-            href="/#ia-command"
-            className="apple-card apple-card-hover flex flex-col items-start rounded-2xl p-4"
+            href="/#planejar"
+            className="flex items-center justify-between px-4 py-3.5 transition hover:bg-white/[0.04]"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#f7c61e]/30 bg-[#f7c61e]/12 text-[#f7c61e]">
-              <Bot className="h-4 w-4" />
+            <div>
+              <p className="text-sm font-medium text-white">Simulador de Efetivo &amp; IA</p>
+              <p className="text-xs text-[#71717a]">Calcule agentes, traje e brigada</p>
             </div>
-            <p className="mt-3 text-xs font-bold text-white">GEO Command IA</p>
-            <p className="mt-0.5 text-[11px] text-[#9898a6]">
-              Consultor tático ao vivo
-            </p>
-          </Link>
-
-          <Link
-            href="/#simulador"
-            className="apple-card apple-card-hover flex flex-col items-start rounded-2xl p-4"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#f7c61e]/30 bg-[#f7c61e]/12 text-[#f7c61e]">
-              <Sliders className="h-4 w-4" />
-            </div>
-            <p className="mt-3 text-xs font-bold text-white">Simular Efetivo</p>
-            <p className="mt-0.5 text-[11px] text-[#9898a6]">
-              Calcule agentes e brigada
-            </p>
+            <ChevronRight className="h-4 w-4 text-[#71717a]" />
           </Link>
 
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="apple-card apple-card-hover flex cursor-pointer flex-col items-start rounded-2xl p-4 text-left"
+            className="flex w-full cursor-pointer items-center justify-between px-4 py-3.5 text-left transition hover:bg-white/[0.04]"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#f7c61e]/30 bg-[#f7c61e]/12 text-[#f7c61e]">
-              <FileText className="h-4 w-4" />
+            <div>
+              <p className="text-sm font-medium text-white">Solicitar Proposta Comercial</p>
+              <p className="text-xs text-[#71717a]">Gerar protocolo para produtoras</p>
             </div>
-            <p className="mt-3 text-xs font-bold text-white">Gerar Protocolo</p>
-            <p className="mt-0.5 text-[11px] text-[#9898a6]">
-              Proposta para produtoras
-            </p>
+            <ChevronRight className="h-4 w-4 text-[#71717a]" />
           </button>
 
           <button
             type="button"
             onClick={handleSaveVCard}
-            className="apple-card apple-card-hover flex cursor-pointer flex-col items-start rounded-2xl p-4 text-left"
+            className="flex w-full cursor-pointer items-center justify-between px-4 py-3.5 text-left transition hover:bg-white/[0.04]"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#f7c61e]/30 bg-[#f7c61e]/12 text-[#f7c61e]">
-              <UserPlus className="h-4 w-4" />
+            <div>
+              <p className="text-sm font-medium text-white">Salvar Contato na Agenda</p>
+              <p className="text-xs text-[#71717a]">Cartão .vcf para iPhone e Android</p>
             </div>
-            <p className="mt-3 text-xs font-bold text-white">Salvar Contato</p>
-            <p className="mt-0.5 text-[11px] text-[#9898a6]">
-              Agenda iPhone / Android
-            </p>
+            <UserPlus className="h-4 w-4 text-[#71717a]" />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleCopyPhone}
+            className="flex w-full cursor-pointer items-center justify-between px-4 py-3.5 text-left transition hover:bg-white/[0.04]"
+          >
+            <div>
+              <p className="text-sm font-medium text-white">
+                {copiedPhone ? "Número copiado" : "Copiar Telefone"}
+              </p>
+              <p className="font-mono-spec text-xs text-[#71717a]">
+                {GEO_BRAND.whatsappDisplay}
+              </p>
+            </div>
+            {copiedPhone ? (
+              <Check className="h-4 w-4 text-[#f7c61e]" />
+            ) : (
+              <Copy className="h-4 w-4 text-[#71717a]" />
+            )}
           </button>
         </div>
 
-        {/* Real Operations Mini Proof Grid */}
-        <section className="apple-glass rounded-[26px] p-4">
-          <div className="mb-3 flex items-center justify-between px-1">
-            <span className="font-mono-spec inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f7c61e]">
-              <Award className="h-3.5 w-3.5" />
-              Operações Reais em Campo
+        {/* Clean 2x2 Real Photo Proof */}
+        <div>
+          <div className="mb-2.5 flex items-center justify-between px-1">
+            <span className="font-mono-spec text-[10px] uppercase tracking-[0.16em] text-[#71717a]">
+              Operações Reais
             </span>
             <Link
               href="/#operacoes"
-              className="text-[11px] font-medium text-[#b4b4c4] hover:text-white"
+              className="text-xs text-[#a1a1aa] transition hover:text-white"
             >
               Ver todas
             </Link>
@@ -209,72 +181,38 @@ export function BioHubClient() {
               <Link
                 key={item.title}
                 href="/#operacoes"
-                className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-black"
+                className="group overflow-hidden rounded-xl border border-white/[0.08] bg-[#0b0b0d]"
               >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${item.pos}`}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-                <div className="absolute inset-x-2.5 bottom-2">
-                  <p className="text-[11px] font-bold leading-tight text-white">{item.title}</p>
-                  <p className="font-mono-spec text-[9px] uppercase tracking-wider text-[#f7c61e]">
-                    {item.tag}
-                  </p>
+                <div className="aspect-[4/3] overflow-hidden bg-black">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${item.pos}`}
+                  />
                 </div>
+                <p className="px-2.5 py-2 text-[11px] font-medium text-[#d4d4d8]">
+                  {item.title}
+                </p>
               </Link>
             ))}
           </div>
-        </section>
+        </div>
 
-        {/* Secondary Navigation Links */}
-        <div className="space-y-2">
-          <Link
-            href="/"
-            className="apple-card apple-card-hover flex min-h-[52px] items-center justify-between rounded-2xl px-4 text-xs font-semibold text-white"
-          >
-            <span className="flex items-center gap-3">
-              <ShieldCheck className="h-4 w-4 text-[#f7c61e]" />
-              Experiência Completa Apoio Tático GEO
-            </span>
-            <ArrowUpRight className="h-4 w-4 text-[#9898a6]" />
+        {/* Minimal Footer Links */}
+        <footer className="flex items-center justify-between border-t border-white/[0.08] pt-4 text-xs text-[#71717a]">
+          <Link href="/" className="transition hover:text-white">
+            Site completo
           </Link>
-
           <a
             href={GEO_BRAND.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="apple-card apple-card-hover flex min-h-[52px] items-center justify-between rounded-2xl px-4 text-xs font-semibold text-white"
+            className="inline-flex items-center gap-1.5 transition hover:text-white"
           >
-            <span className="flex items-center gap-3">
-              <Instagram className="h-4 w-4 text-[#f7c61e]" />
-              Instagram Oficial · {GEO_BRAND.instagramHandle}
-            </span>
-            <ArrowUpRight className="h-4 w-4 text-[#9898a6]" />
+            <Instagram className="h-3.5 w-3.5" />
+            {GEO_BRAND.instagramHandle}
           </a>
-
-          <button
-            type="button"
-            onClick={handleCopyPhone}
-            className="apple-card apple-card-hover flex min-h-[50px] w-full cursor-pointer items-center justify-between rounded-2xl px-4 text-xs font-semibold text-[#d4d4df]"
-          >
-            <span className="flex items-center gap-3">
-              {copiedPhone ? (
-                <Check className="h-4 w-4 text-emerald-400" />
-              ) : (
-                <Copy className="h-4 w-4 text-[#f7c61e]" />
-              )}
-              {copiedPhone
-                ? "Número copiado para a área de transferência!"
-                : `Copiar WhatsApp · ${GEO_BRAND.whatsappDisplay}`}
-            </span>
-          </button>
-        </div>
-
-        <p className="pt-2 text-center font-mono-spec text-[10px] uppercase tracking-[0.22em] text-[#6d6d7c]">
-          {GEO_BRAND.name} · {GEO_BRAND.region} · {GEO_BRAND.motto}
-        </p>
+        </footer>
       </div>
 
       <LeadModal
@@ -282,7 +220,7 @@ export function BioHubClient() {
         onClose={() => setModalOpen(false)}
         prefill={{
           source: "bio_quick",
-          title: "Solicitação Rápida via /bio",
+          title: "Solicitação via /bio",
         }}
       />
     </main>
