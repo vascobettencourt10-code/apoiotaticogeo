@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 232">
+  <defs>
+    <linearGradient id="g" x1="100" y1="6" x2="100" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD84D"/>
+      <stop offset="50%" stop-color="#F7C61E"/>
+      <stop offset="100%" stop-color="#DFA508"/>
+    </linearGradient>
+  </defs>
+  <path d="M100 6C125 22 158 29 188 32C189 109 164 180 100 225C36 180 11 109 12 32C42 29 75 22 100 6Z" fill="url(#g)"/>
+  <path d="M161 52L164.6 62.2L175.4 62.5L166.8 69.1L169.9 79.5L161 73.3L152.1 79.5L155.2 69.1L146.6 62.5L157.4 62.2L161 52Z" fill="#1E1E22"/>
+  <text x="24" y="84" fill="#1E1E22" font-family="Georgia, serif" font-weight="700" font-size="41" letter-spacing="-1.5">GEO</text>
+  <path d="M101 92C95 99 88 104 78 106C65 108 55 117 51 129C56 125 63 123 70 124C62 135 61 151 66 167C69 156 74 148 82 142C79 150 79 159 83 168C85 157 90 147 98 139C99 124 103 108 101 92Z" fill="#1E1E22"/>
+  <path d="M106 24C122 44 127 72 117 104C108 132 88 156 80 175C76 186 85 201 101 209C98 197 103 185 114 172C136 146 151 112 145 72C141 49 126 32 106 24Z" fill="#1E1E22"/>
+  <path d="M148 92C146 124 130 154 103 179C99 183 97 188 99 194C128 176 151 142 153 105C153 100 151 95 148 92Z" fill="#1E1E22"/>
+  <path d="M150 132C143 158 126 181 103 197C101 199 101 203 103 206C129 192 148 167 153 139C153 136 152 133 150 132Z" fill="#1E1E22"/>
+</svg>

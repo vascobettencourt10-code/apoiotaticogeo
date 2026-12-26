@@ -2,16 +2,9 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Check,
-  ChevronRight,
-  Copy,
-  Instagram,
-  MessageCircle,
-  UserPlus,
-} from "lucide-react";
+import { ArrowUpRight, Check, ChevronRight, Copy, UserPlus } from "lucide-react";
 import { buildGeoVCard, buildGeoWhatsAppUrl, GEO_BRAND } from "@/lib/brand";
+import { GeoShieldSvg, InstagramSvg, SparkStarSvg, WhatsAppSvg } from "./BrandSvgs";
 import { LeadModal } from "./LeadModal";
 
 const BIO_GALLERY = [
@@ -63,56 +56,57 @@ export function BioHubClient() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-black px-4 py-10 text-[#f5f5f7]">
       <div className="w-full max-w-[400px] space-y-5">
-        {/* Clean Identity Header */}
+        {/* Pure SVG Brand Header */}
         <header className="flex flex-col items-center text-center">
-          <img
-            src="/images/geo-shield.png"
-            alt="Brasão Apoio Tático GEO"
-            className="h-18 w-18 object-contain"
-          />
-          <h1 className="font-crest mt-4 text-xl font-semibold tracking-[0.14em] text-white">
+          <GeoShieldSvg className="h-20 w-18" />
+          <h1 className="font-crest mt-4 text-xl font-bold tracking-[0.14em] text-white">
             GEO SEGURANÇA
           </h1>
           <p className="mt-1 text-xs text-[#a1a1aa]">
             Apoio Tático · Segurança &amp; Brigada de Eventos
           </p>
-          <p className="font-mono-spec mt-1.5 text-[10px] uppercase tracking-[0.16em] text-[#71717a]">
+          <p className="mt-1 text-[11px] font-medium text-[#f7c61e]">
             {GEO_BRAND.instagramHandle} · {GEO_BRAND.motto}
           </p>
         </header>
 
-        {/* Single Unmistakable Primary Action */}
+        {/* Primary WhatsApp CTA — Clean & Unmistakable */}
         <a
           href={buildGeoWhatsAppUrl(
-            `Olá ${GEO_BRAND.name}! Vim pelo link da bio (${GEO_BRAND.instagramHandle}) e gostaria de um orçamento de segurança para evento.`
+            `Olá ${GEO_BRAND.name}! Vim pelo link da bio (${GEO_BRAND.instagramHandle}) e gostaria de solicitar um orçamento para meu evento.`
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-primary flex h-14 w-full items-center justify-between rounded-xl px-5"
+          className="btn-primary flex h-14 w-full items-center justify-between rounded-2xl px-5"
         >
           <span className="flex items-center gap-3 text-left">
-            <MessageCircle className="h-4 w-4 shrink-0" />
+            <WhatsAppSvg className="h-5 w-5 shrink-0" />
             <span>
-              <span className="block text-sm font-semibold leading-tight">
-                Orçamento no WhatsApp
+              <span className="block text-sm font-bold leading-tight">
+                Falar no WhatsApp
               </span>
-              <span className="font-mono-spec block text-[11px] opacity-80">
-                {GEO_BRAND.whatsappDisplay}
+              <span className="block text-[11px] opacity-80">
+                Orçamento rápido com o Comando
               </span>
             </span>
           </span>
-          <ArrowUpRight className="h-4 w-4 shrink-0" />
+          <ArrowUpRight className="h-5 w-5 shrink-0" />
         </a>
 
-        {/* Apple-style Precision Grouped List */}
+        {/* Clean Interactive Action List */}
         <div className="surface-panel divide-y divide-white/[0.08] overflow-hidden rounded-2xl">
           <Link
-            href="/#planejar"
+            href="/#simular"
             className="flex items-center justify-between px-4 py-3.5 transition hover:bg-white/[0.04]"
           >
-            <div>
-              <p className="text-sm font-medium text-white">Simulador de Efetivo &amp; IA</p>
-              <p className="text-xs text-[#71717a]">Calcule agentes, traje e brigada</p>
+            <div className="flex items-center gap-3">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f7c61e]/15 text-[#f7c61e]">
+                <SparkStarSvg className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-white">Montar Equipe &amp; IA</p>
+                <p className="text-xs text-[#a1a1aa]">Simule agentes, traje e brigada</p>
+              </div>
             </div>
             <ChevronRight className="h-4 w-4 text-[#71717a]" />
           </Link>
@@ -123,8 +117,8 @@ export function BioHubClient() {
             className="flex w-full cursor-pointer items-center justify-between px-4 py-3.5 text-left transition hover:bg-white/[0.04]"
           >
             <div>
-              <p className="text-sm font-medium text-white">Solicitar Proposta Comercial</p>
-              <p className="text-xs text-[#71717a]">Gerar protocolo para produtoras</p>
+              <p className="text-sm font-semibold text-white">Pedir Proposta Comercial</p>
+              <p className="text-xs text-[#a1a1aa]">Protocolo rápido para produtoras</p>
             </div>
             <ChevronRight className="h-4 w-4 text-[#71717a]" />
           </button>
@@ -135,10 +129,10 @@ export function BioHubClient() {
             className="flex w-full cursor-pointer items-center justify-between px-4 py-3.5 text-left transition hover:bg-white/[0.04]"
           >
             <div>
-              <p className="text-sm font-medium text-white">Salvar Contato na Agenda</p>
-              <p className="text-xs text-[#71717a]">Cartão .vcf para iPhone e Android</p>
+              <p className="text-sm font-semibold text-white">Salvar Contato na Agenda</p>
+              <p className="text-xs text-[#a1a1aa]">Cartão .vcf para iPhone e Android</p>
             </div>
-            <UserPlus className="h-4 w-4 text-[#71717a]" />
+            <UserPlus className="h-4 w-4 text-[#f7c61e]" />
           </button>
 
           <button
@@ -147,10 +141,10 @@ export function BioHubClient() {
             className="flex w-full cursor-pointer items-center justify-between px-4 py-3.5 text-left transition hover:bg-white/[0.04]"
           >
             <div>
-              <p className="text-sm font-medium text-white">
-                {copiedPhone ? "Número copiado" : "Copiar Telefone"}
+              <p className="text-sm font-semibold text-white">
+                {copiedPhone ? "Contato copiado!" : "Copiar Telefone Oficial"}
               </p>
-              <p className="font-mono-spec text-xs text-[#71717a]">
+              <p className="font-mono-spec text-xs text-[#a1a1aa]">
                 {GEO_BRAND.whatsappDisplay}
               </p>
             </div>
@@ -165,23 +159,23 @@ export function BioHubClient() {
         {/* Clean 2x2 Real Photo Proof */}
         <div>
           <div className="mb-2.5 flex items-center justify-between px-1">
-            <span className="font-mono-spec text-[10px] uppercase tracking-[0.16em] text-[#71717a]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a1a1aa]">
               Operações Reais
             </span>
             <Link
               href="/#operacoes"
-              className="text-xs text-[#a1a1aa] transition hover:text-white"
+              className="text-xs font-medium text-[#f7c61e] hover:underline"
             >
               Ver todas
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2.5">
             {BIO_GALLERY.map((item) => (
               <Link
                 key={item.title}
                 href="/#operacoes"
-                className="group overflow-hidden rounded-xl border border-white/[0.08] bg-[#0b0b0d]"
+                className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0b0d]"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-black">
                   <img
@@ -190,7 +184,7 @@ export function BioHubClient() {
                     className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${item.pos}`}
                   />
                 </div>
-                <p className="px-2.5 py-2 text-[11px] font-medium text-[#d4d4d8]">
+                <p className="px-3 py-2 text-xs font-medium text-[#e4e4e7]">
                   {item.title}
                 </p>
               </Link>
@@ -198,10 +192,10 @@ export function BioHubClient() {
           </div>
         </div>
 
-        {/* Minimal Footer Links */}
-        <footer className="flex items-center justify-between border-t border-white/[0.08] pt-4 text-xs text-[#71717a]">
-          <Link href="/" className="transition hover:text-white">
-            Site completo
+        {/* Pure SVG Footer Links */}
+        <footer className="flex items-center justify-between border-t border-white/[0.08] pt-4 text-xs text-[#a1a1aa]">
+          <Link href="/" className="font-medium transition hover:text-white">
+            Abrir site completo
           </Link>
           <a
             href={GEO_BRAND.instagramUrl}
@@ -209,7 +203,7 @@ export function BioHubClient() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 transition hover:text-white"
           >
-            <Instagram className="h-3.5 w-3.5" />
+            <InstagramSvg className="h-3.5 w-3.5" />
             {GEO_BRAND.instagramHandle}
           </a>
         </footer>
@@ -220,7 +214,7 @@ export function BioHubClient() {
         onClose={() => setModalOpen(false)}
         prefill={{
           source: "bio_quick",
-          title: "Solicitação via /bio",
+          title: "Pedir Proposta",
         }}
       />
     </main>

@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, CheckCircle2, Loader2, MessageCircle, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Loader2, X } from "lucide-react";
 import { GEO_BRAND, type EventCategoryId } from "@/lib/brand";
 import type { GeoLeadSource } from "@/lib/lead-store";
+import { WhatsAppSvg } from "./BrandSvgs";
 
 export interface LeadModalPrefill {
   source: GeoLeadSource;
@@ -134,8 +135,8 @@ export function LeadModal({ open, onClose, prefill }: LeadModalProps) {
                 rel="noopener noreferrer"
                 className="btn-primary flex h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold"
               >
-                <MessageCircle className="h-4 w-4" />
-                Abrir WhatsApp ({GEO_BRAND.whatsappDisplay})
+                <WhatsAppSvg className="h-4 w-4" />
+                Abrir no WhatsApp
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <button
