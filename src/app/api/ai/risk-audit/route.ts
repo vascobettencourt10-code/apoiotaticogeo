@@ -28,10 +28,13 @@ function deterministicParse(briefing: string) {
 
   let audience = category === "festival" ? 1500 : category === "wedding" ? 300 : category === "vip" ? 100 : 450;
   const milMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*mil/);
-  const numMatch = lower.match(/(\d{2,5})\s*(?:pessoas|convidados|participantes|pax|público|publico)/);
-  const rawNum = lower.match(/\b(\d{3,5})\b/);
+  const dottedMatch = lower.match(/(\d{1,2}\.\d{3})\s*(?:pessoas|convidados|participantes|pax|público|publico)?/);
+  const numMatch = lower.match(/(?<![.\d])(\d{2,5})\s*(?:pessoas|convidados|participantes|pax|público|publico)/);
+  const rawNum = lower.match(/(?<![.\d])(\d{3,5})(?![.\d])/);
   if (milMatch) {
     audience = Math.round(parseFloat(milMatch[1].replace(",", ".")) * 1000);
+  } else if (dottedMatch) {
+    audience = Math.min(50000, Math.max(20, parseInt(dottedMatch[1].replace(/\./g, ""), 10)));
   } else if (numMatch) {
     audience = Math.min(50000, Math.max(20, parseInt(numMatch[1], 10)));
   } else if (rawNum) {
@@ -40,7 +43,7 @@ function deterministicParse(briefing: string) {
   }
 
   const venueType: "indoor" | "outdoor" | "multi" =
-    lower.includes("praia") || lower.includes("aberto") || lower.includes("arena") || lower.includes("sítio") || lower.includes("sitio") || lower.includes("parque") || lower.includes("sunset")
+    lower.includes("praia") || lower.includes("abert") || lower.includes("arena") || lower.includes("sítio") || lower.includes("sitio") || lower.includes("parque") || lower.includes("sunset")
       ? "outdoor"
       : lower.includes("ambientes") || lower.includes("salas") || lower.includes("pavilhões") || lower.includes("andares")
         ? "multi"

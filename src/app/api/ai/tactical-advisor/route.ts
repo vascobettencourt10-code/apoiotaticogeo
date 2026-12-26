@@ -64,19 +64,23 @@ function parseEventIntentFromText(text: string): {
     category = "fair";
   }
 
-  // Extract audience number
+  // Extract audience number (supports Brazilian dotted thousands like "2.500" and "2 mil")
   let audience = category === "festival" ? 1200 : category === "wedding" ? 280 : category === "vip" ? 120 : 400;
   const milMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*mil/);
-  const numMatch = lower.match(/(\d{2,5})\s*(?:pessoas|convidados|participantes|pax|público|publico|lugares)?/);
+  const dottedMatch = lower.match(/(\d{1,2}\.\d{3})\s*(?:pessoas|convidados|participantes|pax|público|publico|lugares)?/);
+  const numMatch = lower.match(/(?<![.\d])(\d{2,5})\s*(?:pessoas|convidados|participantes|pax|público|publico|lugares)/);
   if (milMatch) {
     audience = Math.round(parseFloat(milMatch[1].replace(",", ".")) * 1000);
+  } else if (dottedMatch) {
+    const val = parseInt(dottedMatch[1].replace(/\./g, ""), 10);
+    if (val >= 20 && val <= 50000) audience = val;
   } else if (numMatch) {
     const val = parseInt(numMatch[1], 10);
     if (val >= 20 && val <= 50000) audience = val;
   }
 
   const venueType: "indoor" | "outdoor" | "multi" =
-    lower.includes("aberto") || lower.includes("praia") || lower.includes("arena") || lower.includes("campo") || lower.includes("sítio") || lower.includes("sitio")
+    lower.includes("abert") || lower.includes("praia") || lower.includes("arena") || lower.includes("campo") || lower.includes("sítio") || lower.includes("sitio") || lower.includes("parque") || lower.includes("sunset")
       ? "outdoor"
       : lower.includes("ambientes") || lower.includes("andares") || lower.includes("pavilh")
         ? "multi"
@@ -309,7 +313,7 @@ export async function POST(req: Request) {
       const reply = [
         `Análise tática concluída para seu evento em **${parsed.city}** (${parsed.audience.toLocaleString("pt-BR")} pessoas · ${parsed.durationHours === 24 ? "operação multi-turnos" : `${parsed.durationHours}h`}).`,
         ``,
-        `• **Efetivo recomendado:** **${estimate.totalAgents} profissionais** (${estimate.maleAgents} agentes + ${estimate.femaleAgents} agentes femininas + ${estimate.coordinators} ${estimate.coordinators > 1 ? "coordenadores" : "coordenador"} dedicado).`,
+        `• **Efetivo recomendado:** **${estimate.totalAgents} profissionais** (${estimate.maleAgents} agentes + ${estimate.femaleAgents} agentes femininas + ${estimate.coordinators} ${estimate.coordinators > 1 ? "coordenadores dedicados" : "coordenador dedicado"}).`,
         `• **Padrão de traje:** ${estimate.dressCode}.`,
         `• **Nível operacional:** ${estimate.riskTier} (${estimate.ratioLabel}).`,
         `• **Camadas de proteção:** ${estimate.coverageLayers.join(" · ")}.`,

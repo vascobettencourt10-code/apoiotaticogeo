@@ -64,6 +64,20 @@ const AUDIT_PRESETS = [
   },
 ];
 
+function renderInlineBold(text: string): React.ReactNode {
+  const segments = text.split(/(\*\*[^*]+\*\*)/g);
+  return segments.map((seg, i) => {
+    if (seg.startsWith("**") && seg.endsWith("**")) {
+      return (
+        <strong key={i} className="font-semibold text-white">
+          {seg.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={i}>{seg}</React.Fragment>;
+  });
+}
+
 export function GeoCommandAI({ onOpenLeadModal }: GeoCommandAIProps) {
   const [activeTab, setActiveTab] = useState<"advisor" | "audit">("advisor");
 
@@ -304,7 +318,7 @@ export function GeoCommandAI({ onOpenLeadModal }: GeoCommandAIProps) {
                                       : "border border-white/10 bg-white/[0.04] text-[#e6e6ee]"
                                   }`}
                                 >
-                                  {part.text}
+                                  {msg.role === "user" ? part.text : renderInlineBold(part.text)}
                                 </div>
                               );
                             }
